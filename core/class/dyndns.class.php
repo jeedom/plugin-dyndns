@@ -270,17 +270,26 @@ class dyndns extends eqLogic {
       			}
       			break;
      		case 'gandinet':
-				$url = 'https://dns.api.gandi.net/api/v5/domains/' . $this->getConfiguration('domainname') . '/records/' . $this->getConfiguration('hostname') .'/A';
-				$payload = array('rrset_type'=>'A','rrset_ttl'=>'3600','rrset_name'=>$this->getConfiguration('hostname'),'rrset_values'=>array($ip));
+				$url = 'https://api.gandi.net/v5/livedns/domains/' . $this->getConfiguration('domainname') . '/records/' . $this->getConfiguration('hostname') .'/A';
+				$payload = array(
+					'rrset_type'=>'A',
+					'rrset_ttl'=>'3600',
+					'rrset_name'=>$this->getConfiguration('hostname'),
+					'rrset_values'=>array($ip)
+				);
 				$payload_json = json_encode($payload);
 				$request_http = new com_http($url);
 				$request_http->setUserAgent('Jeedom dyndns plugin');
-				$request_http->setHeader(array('Content-Type: application/json', 'Content-Length: ' . strlen($payload_json), 'X-API-Key:' . $this->getConfiguration('token')));
+				// Les équipements existants (sans méthode configurée) restent en clé d'API
+				$authPrefix = ($this->getConfiguration('auth-method') == 'pat') ? 'Bearer ' : 'Apikey ';
+				$request_http->setHeader(array('Content-Type: application/json', 'Content-Length: ' . strlen($payload_json), 'Authorization: ' . $authPrefix . $this->getConfiguration('token')));
 				$request_http->setPut($payload_json);
 				$result = $request_http->exec();
-				if (strpos($result, 'error') !== false) {
-					throw new Exception(__('Erreur de mise à jour de gandinet : ' . $url, __FILE__) . $result);
+				$status_code = intval($request_http->getHttpCode());
+				if ($status_code != 200 && $status_code != 201) {
+					throw new Exception(__('Erreur de mise à jour de gandinet : ', __FILE__) . $url . ' (HTTP ' . $status_code . ') ' . $result);
 				}
+				log::add('dyndns', 'debug', 'Gandi.net update success on: ' . $url);
 				break;
 			case 'infomaniak':
 				$url = 'https://' . urlencode($this->getConfiguration('username')) . ':' . urlencode($this->getConfiguration('password')) . '@infomaniak.com/nic/update?hostname=' . $this->getConfiguration('hostname') .'&myip=' . $ip;
@@ -290,6 +299,17 @@ class dyndns extends eqLogic {
 				$result = $request_http->exec();
 				if (strpos($result, 'good') === false && strpos($result, 'nochg') === false) {
 					throw new Exception(__('Erreur de mise à jour de infomaniak.com : ', __FILE__) . $result);
+				}
+				break;
+			case 'changeip':
+				$url = 'https://nic.changeip.com/nic/update?hostname=' . urlencode($this->getConfiguration('hostname')) . '&ip=' . $ip;
+				log::add('dyndns', 'debug', $url);
+				$request_http = new com_http($url, $this->getConfiguration('username'), $this->getConfiguration('password'));
+				$request_http->setUserAgent('Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.0.12) Gecko/20070508 Firefox/1.5.0.12');
+				$result = $request_http->exec();
+				// Réponse attendue en cas de succès : "200 Successful Update"
+				if (stripos($result, 'successful') === false) {
+					throw new Exception(__('Erreur de mise à jour de changeip.com : ', __FILE__) . $result);
 				}
 				break;
 		}
