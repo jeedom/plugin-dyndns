@@ -33,6 +33,7 @@
     },
     "plugins\/dyndns\/desktop\/php\/dyndns.php": {
         "401 - Accès non autorisé": "401 - Acesso não autorizado",
+        "API Key": "API key",
         "Actions": "Ações",
         "Activer": "Ativar",
         "Ajouter": "Adicionar",
@@ -52,6 +53,7 @@
         "IPv6": "IPv6",
         "Mes dyndns": "Meus dyndns",
         "Mot de passe": "Senha",
+        "Méthode d'authentification": "Método de autenticação",
         "Nom": "Nome",
         "Nom d'utilisateur": "Nome de Usuário",
         "Nom de l'équipement": "Nome do equipamento",
@@ -59,6 +61,7 @@
         "Options": "Opções",
         "Paramètres généraux": "Configurações Gerais",
         "Paramètres spécifiques": "Parâmetros específicos",
+        "Personal Access Token (PAT)": "Token de acesso pessoal (PAT)",
         "Rechercher": "Pesquisa",
         "Sauvegarder": "Salvar",
         "Service": "Serviço",
