@@ -4,6 +4,7 @@
         ", IPv6 courante: ": ", current IPv6:",
         "Commande externalIP inexistante": "External Ip command not found",
         "Commande externalIP6 inexistante": "Non-existent externalIP6 command",
+        "Erreur de mise à jour de changeip.com : ": "Changeip.com update error:",
         "Erreur de mise à jour de dyndns.org : ": "Error updating dyndns.org :",
         "Erreur de mise à jour de infomaniak.com : ": "Infomaniak.com update error:",
         "Erreur de mise à jour de noip.com : ": "Error updating noip.com :",
