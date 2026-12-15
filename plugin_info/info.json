@@ -13,8 +13,8 @@
 	"author": "Loïc",
 	"require": "4.4",
 	"category": "programming",
-	"changelog": "https://doc.jeedom.com/#language#/plugins/programming/dyndns/changelog",
-	"documentation": "https://doc.jeedom.com/#language#/plugins/programming/dyndns/",
+	"changelog": "https://doc.jeedom.com/plugins/programming/dyndns/#language#/changelog",
+	"documentation": "https://doc.jeedom.com/plugins/programming/dyndns/#language#/",
 	"language": [
 		"de_DE",
 		"en_US",
@@ -32,6 +32,6 @@
 		"mobile",
 		"v4"
 	],
-	"changelog_beta": "https://doc.jeedom.com/#language#/plugins/programming/dyndns/beta/changelog",
-	"documentation_beta": "https://doc.jeedom.com/#language#/plugins/programming/dyndns/beta"
+	"changelog_beta": "https://doc.jeedom.com/plugins/programming/dyndns/beta/#language#/changelog",
+	"documentation_beta": "https://doc.jeedom.com/plugins/programming/dyndns/beta/#language#/"
 }
